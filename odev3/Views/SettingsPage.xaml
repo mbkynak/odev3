@@ -1,0 +1,11 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3.Views.SettingsPage"
+             Title="Ayarlar">
+    <VerticalStackLayout Padding="20">
+        <Grid ColumnDefinitions="*, Auto">
+            <Label Text="Koyu Tema" VerticalOptions="Center" FontSize="Large"/>
+            <Switch x:Name="SwTheme" Grid.Column="1" Toggled="SwTheme_Toggled"/>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

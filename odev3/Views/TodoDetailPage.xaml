@@ -1,0 +1,17 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3.Views.TodoDetailPage"
+             Title="Görev Detayı">
+    <VerticalStackLayout Spacing="15" Padding="20">
+        <Entry x:Name="EntBaslik" Placeholder="Görev Başlığı"/>
+        <Editor x:Name="EdtDetay" Placeholder="Detaylar" HeightRequest="100"/>
+        <DatePicker x:Name="DpTarih"/>
+        <TimePicker x:Name="TpSaat"/>
+        <HorizontalStackLayout Spacing="10">
+            <Label Text="Tamamlandı mı?" VerticalOptions="Center"/>
+            <CheckBox x:Name="ChkYapildi"/>
+        </HorizontalStackLayout>
+
+        <Button Text="Kaydet" Clicked="Save_Clicked"/>
+    </VerticalStackLayout>
+</ContentPage>

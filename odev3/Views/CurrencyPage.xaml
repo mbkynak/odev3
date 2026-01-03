@@ -1,0 +1,31 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3.Views.CurrencyPage"
+             Title="Güncel Kurlar">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem IconImageSource="refresh.png" Clicked="Refresh_Clicked"/>
+    </ContentPage.ToolbarItems>
+    <Grid>
+        <ActivityIndicator x:Name="Loader" IsRunning="True" HorizontalOptions="Center" VerticalOptions="Center"/>
+        <CollectionView x:Name="ColKurlar" IsVisible="False">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" ColumnDefinitions="*,*,*,*">
+                        <Label Text="{Binding Name}" FontAttributes="Bold" Grid.Column="0"/>
+                        <Label Text="{Binding Buying}" Grid.Column="1"/>
+                        <Label Text="{Binding Selling}" Grid.Column="2"/>
+                        <Label Text="{Binding Direction}" TextColor="{Binding DirectionColor}" Grid.Column="3" FontAttributes="Bold" FontSize="Large"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Header>
+                <Grid Padding="10" ColumnDefinitions="*,*,*,*">
+                    <Label Text="Tür" FontAttributes="Bold" Grid.Column="0"/>
+                    <Label Text="Alış" FontAttributes="Bold" Grid.Column="1"/>
+                    <Label Text="Satış" FontAttributes="Bold" Grid.Column="2"/>
+                    <Label Text="Yön" FontAttributes="Bold" Grid.Column="3"/>
+                </Grid>
+            </CollectionView.Header>
+        </CollectionView>
+    </Grid>
+</ContentPage>

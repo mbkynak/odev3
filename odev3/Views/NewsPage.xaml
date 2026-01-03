@@ -1,0 +1,48 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3.Views.NewsPage"
+             Title="Haberler">
+    
+    <Grid RowDefinitions="Auto, *">
+        <ScrollView Orientation="Horizontal" Grid.Row="0" Margin="10" ShowsHorizontalScrollIndicator="False">
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Manşet" Clicked="Category_Clicked" CommandParameter="manset" BackgroundColor="#F57C00" TextColor="White" HeightRequest="40"/>
+                <Button Text="Ekonomi" Clicked="Category_Clicked" CommandParameter="ekonomi" BackgroundColor="Gray" TextColor="White" HeightRequest="40"/>
+                <Button Text="Spor" Clicked="Category_Clicked" CommandParameter="spor" BackgroundColor="Gray" TextColor="White" HeightRequest="40"/>
+                <Button Text="Bilim" Clicked="Category_Clicked" CommandParameter="bilim_teknoloji" BackgroundColor="Gray" TextColor="White" HeightRequest="40"/>
+                <Button Text="Güncel" Clicked="Category_Clicked" CommandParameter="guncel" BackgroundColor="Gray" TextColor="White" HeightRequest="40"/>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <CollectionView x:Name="ColNews" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="0" HasShadow="True" BorderColor="LightGray">
+
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnNewsTapped" 
+                                          CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="120, *" HeightRequest="100">
+                            <Image Grid.Column="0" 
+                           Source="{Binding Thumbnail}" 
+                           Aspect="AspectFill"
+                           WidthRequest="120"
+                           HeightRequest="100"/>
+
+                            <VerticalStackLayout Grid.Column="1" Padding="10" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" 
+                               FontAttributes="Bold" 
+                               MaxLines="3" 
+                               LineBreakMode="TailTruncation"
+                               TextColor="Black"
+                               FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

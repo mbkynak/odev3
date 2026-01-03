@@ -1,0 +1,59 @@
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:odev3"
+       xmlns:views="clr-namespace:odev3.Views"
+       x:Class="odev3.AppShell"
+       FlyoutBackgroundColor="{AppThemeBinding Light=White, Dark=Black}">
+
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#F57C00" HeightRequest="150" Padding="20" ColumnDefinitions="*, Auto">
+
+            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                <Label Text="MUSTAFA BATIN" 
+                       TextColor="White" 
+                       FontSize="18" 
+                       FontAttributes="Bold"/>
+                <Label Text="KAYNAK" 
+                       TextColor="White" 
+                       FontSize="18" 
+                       FontAttributes="Bold"/>
+            </VerticalStackLayout>
+
+            <Image Grid.Column="1"
+                   Source="batinkaynak.png" 
+                   Aspect="AspectFill" 
+                   HeightRequest="80" 
+                   WidthRequest="80" 
+                   VerticalOptions="Center" 
+                   HorizontalOptions="End"
+                   Margin="10,0,0,0"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Ana Sayfa" Icon="anasayfa.png" Route="HomePage">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kurlar" Icon="kur.png">
+        <ShellContent ContentTemplate="{DataTemplate views:CurrencyPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Haberler" Icon="haberler.png">
+        <ShellContent ContentTemplate="{DataTemplate views:NewsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Hava Durumu" Icon="havadurumu.png">
+        <ShellContent ContentTemplate="{DataTemplate views:WeatherPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Yapılacaklar" Icon="gorevler.png">
+        <ShellContent ContentTemplate="{DataTemplate views:TodoPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ayarlar" Icon="ayarlarr.png">
+        <ShellContent ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+    <MenuItem Text="Çıkış Yap" IconImageSource="logout.png" Clicked="Logout_Clicked" />
+
+</Shell>

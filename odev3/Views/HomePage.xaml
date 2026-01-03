@@ -1,0 +1,14 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="odev3.Views.HomePage"
+             Title="Giriş">
+    <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center" HorizontalOptions="Center">
+        <Label Text="PROJEME HOSGELDINIZ" FontSize="40" HorizontalOptions="Center"/>
+
+        <Image Source="batinkaynak.png" HeightRequest="400" WidthRequest="200" Aspect="AspectFill"/>
+
+        <Label Text="MUSTAFA BATIN KAYNAK" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+        <Label Text="24640310002" FontSize="20" HorizontalOptions="Center"/>
+        <Label Text="Bartın Üniversitesi - Bilgisayar Mühendisliği" HorizontalOptions="Center" TextColor="Gray"/>
+    </VerticalStackLayout>
+</ContentPage>
